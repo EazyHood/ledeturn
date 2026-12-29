@@ -11,7 +11,7 @@ const title=(c,l)=>place(c.series,l)+' · '+when(c,l);
 function canonical(data){
   return JSON.stringify(data,null,2).replaceAll('<','\\u003c').replaceAll('>','\\u003e').replaceAll('&','\\u0026')+'\n';
 }
-export function packet(c,l){
+export function packet(c,l,legacy=false){
   ensure(c.ready,'missing');
   ensure(lang(l)===l,'language');
   const {code,name,unit:u,start,end}=c.series;
@@ -19,8 +19,8 @@ export function packet(c,l){
   return {format,language:l,origin:c.origin,window:{code,name,unit:u,start,end},first:c.first,last:c.last,
     rows:details,releases:c.releases.map(r=>({year:r.year,name:r.name,url:r.url,bytes:r.bytes,sha256:r.sha256})),
     revision:{status:c.status,adjustment:c.adjustment,signReversals:c.turns,changes:c.shifts,missing:c.missing,skipped:c.skipped},
-    text:{earlier:caption(c,c.old,l),current:caption(c,c.now,l),short:alt(c,l),description:reading(c,l),
-      note:note(c,l),caution:limit(c,l),credit:credit(c,l)}};
+    text:{earlier:caption(c,c.old,l),current:caption(c,c.now,l),short:alt(c,l),description:reading(c,l,legacy),
+      note:note(c,l,legacy),caution:limit(c,l),credit:credit(c,l)}};
 }
 export const jsonText=(c,l)=>canonical(packet(c,l));
 // The reader copy is independent of the editor. There are no imports,
@@ -39,8 +39,8 @@ figure,section,.values{break-inside:avoid}footer{border-top:1px solid;border-bot
 ${figureStyles}
 @media print{html{background:white;--ink:#161815;--muted:#28302a;--red:#96230c;--teal:#095544;--rule:#c6c6c6;--wash:#efefef;font-size:10.3pt;print-color-adjust:exact}body{max-width:none;padding:0;--row:2.6rem}.sources li{padding:.45rem 0}h2{break-after:avoid}.sources{break-inside:auto}@page{margin:16mm}}
 `;
-export function article(c,l){
-  const p=packet(c,l),t=p.text,en=l==='en';
+export function article(c,l,legacy=false){
+  const p=packet(c,l,legacy),t=p.text,en=l==='en';
   const titleText=title(c,l);
   const more=pick(l,'How to read this figure','Cómo leer el gráfico');
   const watch=pick(l,'Revision note','Nota de revisión');
@@ -79,9 +79,14 @@ export function reopen(file,book){
   const c=select(book,s.key,data.first,data.last);
   const l=data.language;
   const restored=page?article(c,l):jsonText(c,l);
-  ensure(restored===text,'different');
+  // The earlier release used different wording for two endpoints with
+  // intermediate years. Match one complete rendering. Never relax the
+  // comparison of fields, accept a hybrid or execute the supplied HTML.
+  const legacy=restored!==text&&c.rows.length>2&&
+    (page?article(c,l,true):canonical(packet(c,l,true)))===text;
+  ensure(restored===text||legacy,'different');
   const latest=s.rows.at(-1).year;
-  return {casefile:c,language:l,latest:latest>c.last?latest:null,reference:ref(c)};
+  return {casefile:c,language:l,...(legacy?{legacy:true}:{}),latest:latest>c.last?latest:null,reference:ref(c)};
 }
 export function filename(c,l){
   return ['ledeturn',c.series.code??c.series.key,c.series.end,c.first,c.last,lang(l)].join('-');

@@ -93,22 +93,30 @@ export function warning(c,l){
     'Los huecos quedan abiertos. El recuento de inversiones excluye esos intervalos.'));
   return list.join(' ');
 }
-export function routeSummary(c,l){
+export function routeSummary(c,l,legacy=false){
   const n=c.turns.length,years=yearList(c.turns,l),changes=c.shifts.length;
   if(!c.ready)return warning(c,l);
-  const lead=c.opposite?pick(l,'The two editions point in opposite directions.','Las dos ediciones indican sentidos opuestos.'):
+  // An exported description may list several estimates for the same dates.
+  // Name the endpoints so that the summary still makes sense out of context.
+  const named=!legacy&&c.rows.length>2;
+  const yearsPair=pick(l,`the ${c.first} and ${c.last} releases`,`las ediciones de ${c.first} y ${c.last}`);
+  const zeroAt=c.old.delta===0?c.first:c.last;
+  const lead=named&&c.opposite?pick(l,`The change has opposite signs in ${yearsPair}.`,`El cambio tiene signos opuestos en ${yearsPair}.`):
+    c.opposite?pick(l,'The two editions point in opposite directions.','Las dos ediciones indican sentidos opuestos.'):
     c.returned&&c.old.delta===0?pick(l,'The last edition reports zero change again.','La última edición vuelve a indicar una variación de cero.'):
     c.returned?pick(l,'The last direction matches the first again.','La última edición recupera el sentido de la primera.'):
+    named&&c.status==='level'?pick(l,`Of ${yearsPair}, only ${zeroAt} reports zero change.`,`Entre ${yearsPair}, solo la de ${zeroAt} indica un cambio de cero.`):
     c.status==='level'?pick(l,'Only one edition in the pair reports zero change.','Solo una de las dos ediciones indica una variación de cero.'):
     c.status==='interim'?pick(l,'An intermediate edition has a different value.','Hay una cifra distinta en una edición intermedia.'):
     c.status==='same'?pick(l,'All available differences match.','Todas las diferencias disponibles coinciden.'):
+    named?pick(l,`The change has the same sign in ${yearsPair}.`,`El cambio tiene el mismo signo en ${yearsPair}.`):
     pick(l,'The two editions agree on direction.','Las dos ediciones coinciden en el sentido del cambio.');
   const detail=n===0?'':n===1?pick(l,`The sign reversed in ${years}.`,`El signo se invirtió en la edición ${years}.`):
     pick(l,`The sign reversed ${n} times (${years}).`,`El signo se invirtió ${n} veces (${years}).`);
   const zero=changes>n?pick(l,'A step to or from zero is counted separately.','Los pasos desde o hacia cero se cuentan por separado.'):'';
   return [lead,detail,zero,warning(c,l)].filter(Boolean).join(' ');
 }
-export const summary=(c,l)=>[routeSummary(c,l),difference(c,l)].join(' ');
+export const summary=(c,l,legacy=false)=>[routeSummary(c,l,legacy),difference(c,l)].join(' ');
 export function alt(c,l){
   const name=place(c.series,l),a=sign(c.old.delta,l),b=sign(c.now.delta,l),u=unit(c,l);
   if(!c.ready)return pick(l,`${name}, ${when(c,l)}. Incomplete comparison. See the table.`,
@@ -120,12 +128,12 @@ export function alt(c,l){
   return pick(l,`${name}, ${when(c,l)}. Change in ${u} by edition, ${a} (${c.first}) and ${b} (${c.last}).`,
     `${name}, ${when(c,l)}. Cambio en ${u} por edición, ${a} (${c.first}) y ${b} (${c.last}).`)+detail;
 }
-export function reading(c,l){
+export function reading(c,l,legacy=false){
   const list=c.rows.map(r=>`${r.year} (${r.delta===null?pick(l,'missing','sin datos'):sign(r.delta,l)})`).join(', ');
   const bound=scale(c),a=sign(-bound,l),b=sign(bound,l);
   return [pick(l,`The dates stay fixed, ${when(c,l)}. Read the editions from top to bottom. The horizontal scale runs from ${a} to ${b} ${unit(c,l)}. Decreases extend left of zero and increases right.`,
     `Las fechas se mantienen fijas, ${when(c,l)}. Las ediciones se leen de arriba abajo. La escala horizontal va de ${a} a ${b} ${unit(c,l)}. Las bajas se extienden a la izquierda del cero y las subidas a la derecha.`),
-    list+'.',summary(c,l)].join(' ');
+    list+'.',summary(c,l,legacy)].join(' ');
 }
 export function stripNote(c,l){
   if(!c.ready)return warning(c,l);
@@ -136,9 +144,9 @@ export function stripNote(c,l){
   const change=pick(l,`Revision from ${c.first} to ${c.last} · ${adj}.`,`Ajuste de ${c.first} a ${c.last} · ${adj}.`);
   return [turns,other,change,warning(c,l)].filter(Boolean).join(' ');
 }
-export function note(c,l){
+export function note(c,l,legacy=false){
   const parts=[pick(l,`Earlier wording based on the ${c.first} edition.`,`Redacción anterior basada en la edición ${c.first}.`),
-    caption(c,c.old,l),pick(l,`Revision based on the ${c.last} edition.`,`Revisión según la edición ${c.last}.`),caption(c,c.now,l),routeSummary(c,l)];
+    caption(c,c.old,l),pick(l,`Revision based on the ${c.last} edition.`,`Revisión según la edición ${c.last}.`),caption(c,c.now,l),routeSummary(c,l,legacy)];
   return parts.join(' ');
 }
 export function limit(c,l){

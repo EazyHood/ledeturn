@@ -20,7 +20,7 @@ export function proof(input,book){
   const comparison=ref=>select(book,ref.key,ref.first,ref.last);
   const old=comparison(x.saved);
   const after=x.since?comparison(x.since):null;
-  const earlier=packet(old,x.language);
+  const earlier=packet(old,x.language,x.legacy);
   const next=after?.ready?packet(after,x.language):null;
   return {check:x,choice:'pending',old,after,earlier,next};
 }

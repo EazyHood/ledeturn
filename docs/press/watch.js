@@ -5,7 +5,7 @@ import {place,unit,when,sign,tag}from './copy.js';
 import {reopen,jsonText}from './packet.js';
 export const maxFiles=50;
 export function inspect(text,book){
-  const {casefile:saved,language,latest}=reopen(text,book);
+  const {casefile:saved,language,latest,legacy}=reopen(text,book);
   const newer=latest?select(book,saved.series.key,saved.last,latest):null;
   const focus=newer||saved;
   const {name,unit:u,start,end,code}=saved.series;
@@ -17,7 +17,7 @@ export function inspect(text,book){
     (r.before!==saved.now.before||r.after!==saved.now.after)).map(r=>r.year);
   const review=gaps||changedLevels.length>0||!['same','current'].includes(reason);
   return {
-    match:true,reason,review,gaps,changedLevels,language,series:{name,unit:u,start,end,code},
+    match:true,reason,review,gaps,changedLevels,language,...(legacy?{legacy:true}:{}),series:{name,unit:u,start,end,code},
     saved:ref(saved),since:newer?ref(newer):null,
     published:saved.now.delta,latest:focus.now.delta,
     revision:newer?newer.adjustment:null,reversals:newer?.turns||[],

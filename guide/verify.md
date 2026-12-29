@@ -80,3 +80,7 @@ The page contains the compact index, caption and verification modules, UI, fonts
 Try the [desk exercise](../README.md) with the keyboard. The first Tab offers a skip link. Press `/` outside a text field to focus the question. Escape cancels an active request or closes a panel. Try both decisions at the archive prompt. Check dark mode, a narrow window, a full table and a source with a missing cell. A cancelled approval must leave downloads locked. Select an earlier edition after approval and verify that you must review again. Download an HTML file and read it offline.
 
 Automatic checks cannot establish how well a particular screen reader or a newsroom workflow will work. There has been no field or usability study. The public data are dated snapshots. The checker does not contact the Census Bureau or discover future releases by itself.
+
+## Figures saved in LedeTurn 1.0.0
+
+When three or more editions appear, LedeTurn 1.0.1 names the first and last releases in the comparison instead of referring to “the two editions.” The data and calculations are unchanged. The desk and Edition Watch can still match an entire original 1.0.0 figure. Edition Watch keeps its saved reading in the first column. A new export uses the current wording. Mixing the two renderings in a file fails the reproduction check. Keep the original download when you need the exact earlier text.

@@ -1,3 +1,5 @@
+import {createHash}from 'node:crypto';
+import {proof}from '../docs/press/revision.js';
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
@@ -89,4 +91,51 @@ test('local rows, quoted punctuation and gaps are retained with the original sou
   assert.throws(()=>article(select(local,'local-3'),'es'),/missing/);
   assert.throws(()=>reopen(html,readCSV(example)),/window/);
   assert.throws(()=>reopen(html,readCSV(example.replaceAll('Jetty','West & East').replace('193','192'))),/different/);
+});
+
+
+test('a saved comparison names its endpoints when more than two estimates are in view',()=>{
+  const x=select(db,'15-2023',2024,2026);
+  assert.equal(x.rows.length,3);
+  assert.match(reading(x,'en'),/opposite signs in the 2024 and 2026 releases/);
+  assert.match(reading(x,'es'),/signos opuestos en las ediciones de 2024 y 2026/);
+  assert.match(JSON.parse(jsonText(x,'en')).text.note,/in the 2024 and 2026 releases/);
+  assert.match(reading(c,'en'),/The two editions point in opposite directions/);
+  const make=values=>readCSV(['edition,entity,unit,start,end,before,after',...values.map((d,i)=>
+    [2022+i,'Pier','visits','2020-10-01','2021-10-01',95,95+d].join(','))].join('\n'));
+  const local=values=>select(make(values),'local-1');
+  assert.match(reading(local([4,3,2]),'en'),/same sign in the 2022 and 2024 releases/);
+  assert.match(reading(local([-1,2,0]),'es'),/las ediciones de 2022 y 2024, solo la de 2024/);
+  assert.match(reading(local([0,2,3]),'en'),/Of the 2022 and 2024 releases, only 2022 reports zero/);
+});
+test('recheck both complete 1.0.0 renderings without substituting new words for old ones',()=>{
+  // SHA-256 of files saved with the 1.0.0 release, using the bundled snapshots.
+  const hashes={
+    en:['fce9ba41a89a71048f3d4178f20b67b735de74a878549de7515b0c58309087dc',
+      '8daf57bd28aaea74f0e9fc1e631c6fa80d0400f7f3a089de98ac67fe21aac579'],
+    es:['11964f8fedf64711440ba6aee4a0c30c72c8a9d4aeb936bbdcbd84abb2be4252',
+      'cbfac1ad5d02c1f78721d59f76829b6b57a070048e5e7db9fa53dccd24aaa956']
+  };
+  const x=select(db,'15-2023',2024,2026);
+  for(const l of ['en','es']){
+    const named=l==='en'?'The change has opposite signs in the 2024 and 2026 releases.':
+      'El cambio tiene signos opuestos en las ediciones de 2024 y 2026.';
+    const initial=l==='en'?'The two editions point in opposite directions.':
+      'Las dos ediciones indican sentidos opuestos.';
+    for(const [i,make]of [article,jsonText].entries()){
+      const source=make(x,l);
+      const old=source.replaceAll(named,initial);
+      assert.equal(createHash('sha256').update(old).digest('hex'),hashes[l][i]);
+      assert.equal(reopen(old,db).legacy,true);
+      assert.equal(reopen(source,db).legacy,undefined);
+      const result=proof(old,db);
+      assert.equal(result.check.match,true);
+      assert.ok(result.earlier.text.description.includes(initial));
+      assert.ok(!result.earlier.text.description.includes(named));
+      for(const broken of [source.replace(named,initial),old.replace(initial,named),old.replace('2024','2025')]){
+        assert.throws(()=>reopen(broken,db),/different|range|edition|window/);
+        assert.equal(proof(broken,db).check.match,false);
+      }
+    }
+  }
 });

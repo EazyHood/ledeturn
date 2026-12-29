@@ -55,3 +55,7 @@ Una subida seguida de una caída entre dos ediciones consecutivas cuenta como in
 - Para hacer una revisión por lotes desde la terminal prueba `node tools/edition-watch.mjs --es --example`. Devuelve el código 1 al detectar ejemplos que requieren revisión. Consulta la [guía técnica](verify.md) para interpretar el resultado.
 
 [Licencia del proyecto](../LICENSE) · [Licencias incluidas](../docs/notices.txt)
+
+## Gráficos guardados en LedeTurn 1.0.0
+
+Al comparar tres o más ediciones, LedeTurn 1.0.1 identifica los años de los extremos en el resumen. Los datos y los cálculos se mantienen. Edition Watch conserva el texto guardado en la primera columna si reconoce el archivo completo de la primera versión. Las nuevas exportaciones emplean la redacción actual. Un documento que mezcle ambas versiones no supera la comprobación. Conserva el original para consultar su redacción exacta.
