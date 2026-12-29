@@ -1,0 +1,60 @@
+{
+  "brand": "LedeTurn Archive",
+  "networks": [
+    {
+      "name": "editions",
+      "front_man": "shelf",
+      "hocon": "./editions.network.json",
+      "description": "Look up July 1 resident population pairs for a two-digit STATE code across US Census vintages.",
+      "sample_queries": [
+        "STATE=15 END=2023 VINTAGES=2023-2026",
+        "STATE=36 END=2023 VINTAGES=2023-2024"
+      ],
+      "tags": [
+        "agentified-website",
+        "public-data",
+        "archive",
+        "revisions"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "browser://ledeturn",
+    "mock": false,
+    "browser_default": {
+      "model_name": "shelf-1",
+      "adapter": "./ledger.js",
+      "description": "A local table reader. A caller retains its own router."
+    }
+  },
+  "allowed_peers": [],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "No linked sites."
+  },
+  "linking": {
+    "protocol": "ledeturn-link/v1",
+    "exports": [
+      {
+        "network": "editions",
+        "front_man": "shelf",
+        "aliases": [
+          "editions",
+          "shelf"
+        ],
+        "url": "editions"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static"
+  },
+  "theme": {
+    "primary": "#ae311d"
+  }
+}

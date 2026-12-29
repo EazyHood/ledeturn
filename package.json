@@ -1,0 +1,17 @@
+{
+  "name": "ledeturn",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A bilingual correction desk for chart captions and accessible figures.",
+  "type": "module",
+  "license": "MIT",
+  "engines": {"node": ">=22.16.0"},
+  "scripts": {
+    "start": "node tools/serve.mjs",
+    "test": "node --test --test-concurrency=1 test/*.test.mjs",
+    "audit:data": "node tools/extract.mjs --check",
+    "audit:request": "node tools/train.mjs --check",
+    "audit:watch": "node tools/watch-page.mjs --check",
+    "check": "node tools/extract.mjs --check && node tools/train.mjs --check && node tools/networks.mjs --check && node tools/watch-page.mjs --check && node --test --test-concurrency=1 test/*.test.mjs"
+  }
+}

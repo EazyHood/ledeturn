@@ -1,0 +1,30 @@
+const paths={
+  right:'M4 12h16m-7-7 7 7-7 7',
+  down:'m6 9 6 6 6-6',
+  folder:'M3 18V5a1 1 0 0 1 1-1h5l2.4 3H20a1 1 0 0 1 1 1v2M3 18l3.2-7h16L19 20H4a1.2 1.2 0 0 1-1-2Z',
+  check:'m4 12 5 5L20 6',
+  plus:'M12 5v14M5 12h14',
+  close:'m5 5 14 14M19 5 5 19',
+  lighter:'M17 12a5 5 0 1 1-10 0 5 5 0 0 1 10 0ZM12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5',
+  darker:'M20.6 15.1A9 9 0 0 1 8.9 3.4a9 9 0 1 0 11.7 11.7Z',
+  rows:'M4 20V4h16v16zM4 9h16M4 14h16M10 9v11',
+  edit:'m4 16 12-12a2.8 2.8 0 0 1 4 4L8 20l-5 1zM14 6l4 4M4 16l4 4',
+  save:'M3 15v5h18v-5M12 3v12m-5-5 5 5 5-5',
+  duplicate:'M8 8h12v13H8zM15 4V3H3v13h1',
+  file:'M5 3h9l5 5v13H5zM14 3v5h5M8.5 12H15m-6.5 4H15',
+  send:'M5 12h14m-6-6 6 6-6 6',
+  scan:'M4 8V4h4m8 0h4v4m0 8v4h-4M4 16v4h4M2 12h20M7.5 9V7m5 2V7m4 2V7m-9 8v2m5-2v2m4-2v2',
+  layers:'m3 7 9-4 9 4-9 4zM3 12l9 4 9-4M3 17l9 4 9-4',
+  settings:'M3 7h11m5 0h2M3 17h3m5 0h10M19 7a2.5 2.5 0 1 1-5 0 2.5 2.5 0 1 1 5 0Zm-8 10a2.5 2.5 0 1 1-5 0 2.5 2.5 0 1 1 5 0Z',
+  next:'m9 5 7 7-7 7',
+  prev:'m15 5-7 7 7 7',
+  ask:'M4 4h16v12H9l-5 4zM8 8h8m-8 4h5',
+  list:'M3 6h2m4 0h12M3 12h2m4 0h12M3 18h2m4 0h12',
+  replay:'M4 11a8 8 0 1 1 2 7M4 5v6h6',
+  flip:'M4 16h11a5 5 0 1 0 0-10H8m3-3L8 6l3 3m-4 4-3 3 3 3',
+  help:'M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0ZM9.4 9a2.8 2.8 0 1 1 4 2.6c-1 .5-1.4 1-1.4 2M12 16.5v.2',
+  book:'M12 6C9 4 6 4 3 4v14c3 0 6 0 9 2 3-2 6-2 9-2V4c-3 0-6 0-9 2Zm0 0v14',
+  graph:'M3 5h7m4 0h6M3 12h3m4 0h10M3 19h12m4 0h1M12 3v4m-4 3v4m9 3v4'
+};
+export const icon=(key,n=19)=>`<svg width="${n}" height="${n}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.8" aria-hidden="true" focusable="false"><path d="${paths[key]}"/></svg>`;
+export const mark=`<svg viewBox="0 0 63 56" role="presentation" aria-hidden="true" class="turnmark"><path fill="currentColor" d="M6 6h21l-7 32c8-6 16-9 26-9l2.5-11 13 17.5L39 53l3-13c-13 .3-20 13-39 13L11.5 13H5z"/><circle fill="currentColor" cx="42" cy="7" r="5.4"/></svg>`;

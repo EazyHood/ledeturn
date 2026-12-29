@@ -1,0 +1,37 @@
+[
+  {
+    "year": 2022,
+    "url": "https://www2.census.gov/programs-surveys/popest/datasets/2020-2022/state/totals/NST-EST2022-ALLDATA.csv",
+    "name": "NST-EST2022-ALLDATA.csv",
+    "bytes": 23556,
+    "sha256": "09d258607dd842d48ae05680cfeada6cd4ee1dbc71d0c328621f4105362d2f54"
+  },
+  {
+    "year": 2023,
+    "url": "https://www2.census.gov/programs-surveys/popest/datasets/2020-2023/state/totals/NST-EST2023-ALLDATA.csv",
+    "name": "NST-EST2023-ALLDATA.csv",
+    "bytes": 32466,
+    "sha256": "8f0733f32bb01e8c60c22e1eb88ed300e54dcd85306debb13521a81e0c53332a"
+  },
+  {
+    "year": 2024,
+    "url": "https://www2.census.gov/programs-surveys/popest/datasets/2020-2024/state/totals/NST-EST2024-ALLDATA.csv",
+    "name": "NST-EST2024-ALLDATA.csv",
+    "bytes": 41378,
+    "sha256": "b8b50bd345d8a5f33d5c8a28c95aeaa0a50971356f000d9b48276a65fd9022a7"
+  },
+  {
+    "year": 2025,
+    "url": "https://www2.census.gov/programs-surveys/popest/datasets/2020-2025/state/totals/NST-EST2025-ALLDATA.csv",
+    "name": "NST-EST2025-ALLDATA.csv",
+    "bytes": 53555,
+    "sha256": "92188e29cb0a67dcf95afa7d6c47359409782f086478b70ea4128eb70e223ca9"
+  },
+  {
+    "year": 2026,
+    "url": "https://www2.census.gov/programs-surveys/popest/datasets/2020-2026/state/totals/NST-EST2026-ALLDATA.csv",
+    "name": "NST-EST2026-ALLDATA.csv",
+    "bytes": 62800,
+    "sha256": "cacbfeec147ad84e830597f231ded7dfce786e671deb5fa7372be3463ab08aec"
+  }
+]

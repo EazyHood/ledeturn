@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; worker-src 'self'; connect-src 'self' https://raw.githubusercontent.com https://api.openai.com http://127.0.0.1:*; object-src 'none'; form-action 'none'; base-uri 'none'">
+  <meta name="referrer" content="no-referrer">
+  <meta name="description" content="Compare the same chart caption across data releases. Find changes of direction and prepare a readable figure with its source rows.">
+  <link rel="icon" href="./mark.svg" type="image/svg+xml">
+  <link rel="preload" href="./type/newsreader.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="./type/public-sans.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="./desk.css">
+  <link rel="alternate" href="./agent-manifest.json" type="application/json" title="LedeTurn agent networks">
+  <title>LedeTurn · Chart correction desk</title>
+</head>
+<body>
+  <a class="skip" href="#copy">Skip to the caption</a>
+  <div id="desk"><p class="opening">LedeTurn</p><noscript>Enable JavaScript to use the desk. Exported figures can be read without JavaScript.</noscript></div>
+  <dialog id="panel" aria-labelledby="panel-title"></dialog>
+  <div id="spoken" role="status" class="sr" aria-atomic="true"></div>
+  <div id="toast" aria-hidden="true"></div>
+  <script type="module" src="./desk.js"></script>
+</body>
+</html>

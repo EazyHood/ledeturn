@@ -1,0 +1,9 @@
+* text=auto eol=lf
+*.woff2 binary
+*.png binary
+*.jpg binary
+*.csv -text
+docs/runtime/** -text
+docs/bridge/** -text
+docs/archive/bridge/** -text
+docs/records/checksums.json -text

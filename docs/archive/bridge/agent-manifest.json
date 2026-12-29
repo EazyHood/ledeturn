@@ -1,0 +1,10 @@
+{
+  "networks": [
+    {
+      "name": "editions"
+    }
+  ],
+  "actions": {
+    "version": 1
+  }
+}

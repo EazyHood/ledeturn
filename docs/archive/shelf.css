@@ -1,0 +1,12 @@
+#desk{max-width:49rem}
+main{padding:2.3rem 0}
+h1{font-size:clamp(2.45rem,6.5vw,3.6rem)}
+p{line-height:1.65;margin:1rem 0}
+.fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,15rem),1fr));gap:1rem;margin:1.6rem 0}
+#query{margin-top:1.5rem}
+.foot{border-top:1px solid var(--ink)}
+#status-line{font-size:.9rem;color:var(--teal);font-weight:600}
+#answer{font-variant-numeric:tabular-nums}
+#answer pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:.9rem}
+summary{line-height:1.5}
+@media(max-width:380px){.nameplate img{width:1.75rem;height:1.75rem}}

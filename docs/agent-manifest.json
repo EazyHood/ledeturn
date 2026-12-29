@@ -1,0 +1,95 @@
+{
+  "brand": "LedeTurn",
+  "networks": [
+    {
+      "name": "ledeturn",
+      "front_man": "folio",
+      "hocon": "./ledeturn.network.json",
+      "description": "Check a fixed-period caption across releases, find reversals, and draft a new figure with alt text, a verbal description and the source arithmetic.",
+      "sample_queries": [
+        "What changed?",
+        "Which states reversed?",
+        "Where is the largest adjustment?",
+        "Read the entire chart.",
+        "Check source rows.",
+        "Prepare a correction."
+      ],
+      "tags": [
+        "agentified-website",
+        "journalism",
+        "accessibility",
+        "open-data",
+        "en",
+        "es"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "browser://ledeturn",
+    "mock": false,
+    "byok_router": "https://api.openai.com/v1",
+    "browser_default": {
+      "model_name": "pencil-1",
+      "adapter": "./agents/adapter.js",
+      "description": "Bilingual local retrieval model, scoped tool selection and deterministic numerical formatting. Optional in-memory OpenAI routing for public examples."
+    }
+  },
+  "allowed_peers": [
+    "https://raw.githubusercontent.com"
+  ],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Single data-only publisher and a per-query decision."
+  },
+  "linking": {
+    "protocol": "ledeturn-link/v1",
+    "exports": [
+      {
+        "network": "ledeturn",
+        "front_man": "folio",
+        "aliases": [
+          "ledeturn",
+          "folio"
+        ],
+        "url": "ledeturn"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static"
+  },
+  "theme": {
+    "primary": "#ae311d"
+  },
+  "ledeturn": {
+    "archive": "https://raw.githubusercontent.com/EazyHood/ledeturn/main/docs/archive"
+  },
+  "actions": {
+    "version": 1,
+    "module": "./actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "effects": {
+      "read": [
+        "compare",
+        "describe",
+        "scan",
+        "assemble",
+        "confirm",
+        "howto"
+      ]
+    },
+    "agentTools": [
+      "compare",
+      "describe",
+      "scan",
+      "assemble",
+      "confirm",
+      "howto"
+    ]
+  }
+}

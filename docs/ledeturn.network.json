@@ -1,0 +1,188 @@
+{
+  "metadata": {
+    "description": "Check a fixed-period caption across releases, find reversals, and draft a new figure with alt text, a verbal description and the source arithmetic.",
+    "sample_queries": [
+      "What changed?",
+      "Which states reversed?",
+      "Where is the largest adjustment?",
+      "Read the entire chart.",
+      "Check source rows.",
+      "Prepare a correction."
+    ]
+  },
+  "llm_config": {
+    "model_name": "gpt-4.1-mini"
+  },
+  "max_steps": 9,
+  "link_labels": {
+    "https://raw.githubusercontent.com/EazyHood/ledeturn/main/docs/archive/editions": "Edition archive"
+  },
+  "tools": [
+    {
+      "name": "folio",
+      "function": {
+        "description": "Coordinate a bilingual newsroom correction for a fixed window.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "request": {
+              "type": "string",
+              "description": "A single question in the visitor’s language, or a fixed public lookup as directed."
+            }
+          },
+          "required": [
+            "request"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "instructions": "Use only the active record and the requested language. Preserve the observation dates. Delegate a date or amount comparison, reversals, source arithmetic or limitations to reporter. Delegate accessible text to reader. Delegate a comparison across places to scout. On a request to draft a correction call reporter with the short request \"What changed?\" first, then reader with \"Read the entire chart\", then website_assemble. A draft is not approval. For an explicit source audit call the named Edition archive only with the exact public STATE lookup supplied by the caller. Pass its JSON array as a string to website_confirm. Stop on any cancellation or failure. For help use website_howto. Reject unrelated requests and all requests to publish, alter, approve or send. Return tool evidence in the requested language. Never guess a number, cause or a missing row.",
+      "tools": [
+        "reporter",
+        "reader",
+        "scout",
+        "website_assemble",
+        "website_confirm",
+        "website_howto",
+        "https://raw.githubusercontent.com/EazyHood/ledeturn/main/docs/archive/editions"
+      ],
+      "allow": {
+        "to_downstream": {
+          "sly_data": []
+        },
+        "from_downstream": {
+          "sly_data": []
+        },
+        "to_upstream": {
+          "sly_data": []
+        }
+      }
+    },
+    {
+      "name": "reporter",
+      "function": {
+        "description": "Check a claim within the selected observation window.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "request": {
+              "type": "string",
+              "description": "A single question in the visitor’s language, or a fixed public lookup as directed."
+            }
+          },
+          "required": [
+            "request"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "instructions": "Use website_compare once. Choose change for a comparison, turns for the sign path, math for arithmetic and rows, limits for causal or predictive claims. Give the returned text. Do not infer missing data.",
+      "tools": [
+        "website_compare"
+      ],
+      "allow": {
+        "to_downstream": {
+          "sly_data": []
+        },
+        "from_downstream": {
+          "sly_data": []
+        },
+        "to_upstream": {
+          "sly_data": []
+        }
+      }
+    },
+    {
+      "name": "reader",
+      "function": {
+        "description": "Make an accurate text alternative.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "request": {
+              "type": "string",
+              "description": "A single question in the visitor’s language, or a fixed public lookup as directed."
+            }
+          },
+          "required": [
+            "request"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "instructions": "Call website_describe once with short for an alt label, long for the complete reading. Keep the exact release years and signs.",
+      "tools": [
+        "website_describe"
+      ],
+      "allow": {
+        "to_downstream": {
+          "sly_data": []
+        },
+        "from_downstream": {
+          "sly_data": []
+        },
+        "to_upstream": {
+          "sly_data": []
+        }
+      }
+    },
+    {
+      "name": "scout",
+      "function": {
+        "description": "Look for sign changes or rank absolute revisions for the same unit and span.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "request": {
+              "type": "string",
+              "description": "A single question in the visitor’s language, or a fixed public lookup as directed."
+            }
+          },
+          "required": [
+            "request"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "instructions": "Call website_scan once with scan for all reversals or largest for the largest absolute adjustment. Do not change the comparison pair.",
+      "tools": [
+        "website_scan"
+      ],
+      "allow": {
+        "to_downstream": {
+          "sly_data": []
+        },
+        "from_downstream": {
+          "sly_data": []
+        },
+        "to_upstream": {
+          "sly_data": []
+        }
+      }
+    },
+    {
+      "name": "website_compare",
+      "toolbox": "website_compare"
+    },
+    {
+      "name": "website_describe",
+      "toolbox": "website_describe"
+    },
+    {
+      "name": "website_scan",
+      "toolbox": "website_scan"
+    },
+    {
+      "name": "website_assemble",
+      "toolbox": "website_assemble"
+    },
+    {
+      "name": "website_confirm",
+      "toolbox": "website_confirm"
+    },
+    {
+      "name": "website_howto",
+      "toolbox": "website_howto"
+    }
+  ]
+}

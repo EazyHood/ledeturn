@@ -1,0 +1,42 @@
+const hints={
+  source:['Could not verify the source. Use the supplied site launcher and check the data files.','No se pudo verificar la fuente. Usa el iniciador incluido y revisa los archivos de datos.'],
+  peer:['The archive did not answer. Use Sources to read the local snapshots.','El archivo no respondió. Usa Fuentes para consultar las tablas locales.'],
+  ledger:['The public archive differs from the expected release. Check its version.','El archivo público difiere de la versión prevista. Revisa la edición.'],
+  permission:['Check cancelled. The desk made no request to the archive.','Consulta cancelada. La mesa no pidió archivos a la red externa.'],
+  private:['Archive checks and external models are unavailable for local CSVs. Read the row details in Sources.','Los CSV locales no admiten consultas de archivo ni modelos externos. Consulta las filas en Fuentes.'],
+  model:['The local model could not load. Reload the page.','No se pudo cargar el modelo local. Recarga la página.'],
+  key:['Select the provider, model and a valid API key.','Selecciona proveedor, modelo y una clave de API válida.'],
+  provider:['The provider did not complete the turn. Check the model and key or switch to local agents.','El proveedor no terminó la consulta. Revisa el modelo y la clave o vuelve a los agentes locales.'],
+  cancel:['Request stopped. No change was approved.','Consulta detenida. No se aprobó ningún cambio.'],
+  timeout:['Time limit reached. The check is incomplete.','Se agotó el tiempo. La comprobación quedó incompleta.'],
+  limit:['Check the input limits. CSVs allow two to twelve editions per series.','Revisa los límites de entrada. Se admiten entre dos y doce ediciones por serie.'],
+  mismatch:['The source readings do not agree. Verify the data before updating the caption.','Las lecturas de la fuente no coinciden. Verifica los datos antes de cambiar el pie.'],
+  receipt:['The requested operation returned no validated result. Try a shorter question.','La operación no devolvió un resultado válido. Intenta una pregunta más corta.'],
+  query:['Ask one question about this chart, in up to 280 characters.','Haz una pregunta sobre este gráfico de hasta 280 caracteres.'],
+  range:['Choose the years in the controls first. The question must match the active window or edition pair.','Elige los años en los selectores. La pregunta debe coincidir con el período o el par de ediciones activo.'],
+  place:['Select a U.S. state or the District of Columbia by its full name in the Place menu. The desk has no city or county estimates.','Elige un estado de EE. UU. o el Distrito de Columbia por su nombre completo en Lugar. La mesa no contiene estimaciones de ciudades ni condados.'],
+  series:['Select the intended series, unit and dates first. Then ask about this chart.','Elige primero la serie, la unidad y las fechas que quieres. Después, pregunta por este gráfico.'],
+  ambiguous:['Select one place or series at a time.','Selecciona un solo lugar o serie a la vez.'],
+  switch:['Select the intended place before preparing an export.','Selecciona el lugar deseado antes de preparar la exportación.'],
+  draft:['The comparison and description must both be ready. Try Prepare correction.','Se necesitan la comparación y la descripción. Pulsa Preparar corrección.'],
+  missing:['Choose two editions with values for both dates.','Elige dos ediciones con cifras para ambas fechas.'],
+  size:['Use a file up to 256 KiB. A CSV needs 2–1,000 data rows.','Usa un archivo de hasta 256 KiB. Los CSV requieren entre 2 y 1.000 filas.'],
+  csv:['Use seven comma-separated fields and enclose names containing commas in quotes.','Usa siete campos separados por comas y encierra entre comillas los nombres que contengan comas.'],
+  encoding:['Save as UTF-8 before importing.','Guarda el archivo en UTF-8 antes de importarlo.'],
+  header:['The header must match the CSV example exactly.','La cabecera debe coincidir con la del CSV de ejemplo.'],
+  year:['Use a four-digit edition year.','Usa un año de edición de cuatro cifras.'],
+  number:['Use whole numbers without separators, up to twelve digits. A blank cell means missing.','Usa enteros de hasta doce cifras sin separadores. Deja una celda vacía si falta el dato.'],
+  period:['Use YYYY-MM-DD. The start must be earlier than the end.','Usa AAAA-MM-DD. La fecha inicial debe ser anterior a la final.'],
+  label:['Check the name and unit. Start with a letter or number.','Revisa nombre y unidad. Empieza con una letra o un número.'],
+  duplicate:['Two rows use the same edition and series.','Hay dos filas para la misma edición y serie.'],
+  alone:['A series needs two or more editions with the same name, unit and dates.','Una serie necesita dos o más ediciones con el mismo nombre, unidad y fechas.'],
+  packet:['Open an original LedeTurn HTML, JSON or CSV.','Abre un HTML o JSON original de LedeTurn, o un CSV.'],
+  origin:['Open the matching data source first.','Abre primero la fuente correspondiente.'],
+  window:['The source does not contain this series. Open the original source first.','La fuente no contiene esta serie. Abre primero la fuente original.'],
+  different:['This file differs from the result reproduced with the current data and renderer. Check the original versions.','Este archivo difiere del resultado reproducido con los datos y la versión actuales. Revisa los originales.'],
+  unavailable:['The desk could not finish the request. Try again or use the data table.','La mesa no pudo terminar la consulta. Inténtalo de nuevo o consulta la tabla.']
+};
+export function explain(code,l){
+  const pair=Object.hasOwn(hints,code)?hints[code]:hints.unavailable;
+  return pair[l==='es'?1:0];
+}
