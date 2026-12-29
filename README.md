@@ -6,6 +6,16 @@ A chart editor replaces a bar. The caption written last year, its short alternat
 
 [Open the desk](https://eazyhood.github.io/ledeturn/?lang=en) · [Abrir en español](https://eazyhood.github.io/ledeturn/?lang=es) · [Guía en español](guide/es.md) · [How the agents work](guide/network.md) · [Data and tests](guide/verify.md)
 
+## Catch the correction a reader might miss
+
+[Open the two conflicting texts](https://eazyhood.github.io/ledeturn/?lang=en&check=copy) · [Probar en español](https://eazyhood.github.io/ledeturn/?lang=es&check=copy)
+
+The visible caption says Hawaii **lost 3,311** residents. The image description still says **gained 1,028**. Both numbers appear in the source files for the same dates. Open **Preview the graphic and check the source**. The older reading fits the 2024 estimate. The editor is preparing a graphic for the 2026 release.
+
+Check the subject, dates and unit. Choose what to keep, confirm your review and approve the two lines. Copy them into a draft, then paste both fields back. Deliberately leave the old alternative in place once. LedeTurn selects the difference. When both texts match, save the **1600 × 900 PNG** and the private HTML check. Add the alt text separately in your publishing tool.
+
+This exercise uses invented copy and public estimates. For your own work, select the series and releases first and choose **Check my caption and alt text**. Pasted text stays in the page until you clear it or leave. The [copy guide](guide/copy-check.md) covers which whole counts it reads, how to run a batch on disk and what still needs an editor.
+
 ## Try a story where the two ends agree
 
 Open Hawaii. The dates stay fixed at July 1, 2022 and July 1, 2023. Every row below estimates the change between those same two dates, in residents.

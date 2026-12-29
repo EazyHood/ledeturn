@@ -75,6 +75,12 @@ Open `docs/edition-watch.html` directly. Four practice records appear. Three nee
 
 The page contains the compact index, caption and verification modules, UI, fonts and notices. Its content policy allows an embedded script identified by a build-time digest and forbids connections. The program compares text locally and never executes a supplied figure. The report is a static document. It has no active content, uploaded file names, inline originals or recovery state. Keep your original files.
 
+## Test two fields without a saved figure
+
+Run `node tools/check-copy.mjs guide/copy-check.tsv`. Look for four rows, one pair matching the target and three rows requiring attention. The expected process status is 1. In the third example both fields say the same thing. Both need checking because the number came from the earlier estimate. See [field definitions and limits](copy-check.md).
+
+The interface and command share a count comparison. The editor alone chooses the text to keep and checks the two returned strings. Test a single extra space after the last word. A match becomes a difference. Remove it and recheck. The PNG and the static report become available again. These files belong to the single-change workflow. The saved-figure check above takes the HTML and JSON from **Prepare correction**.
+
 ## Check the user path
 
 Try the [desk exercise](../README.md) with the keyboard. The first Tab offers a skip link. Press `/` outside a text field to focus the question. Escape cancels an active request or closes a panel. Try both decisions at the archive prompt. Check dark mode, a narrow window, a full table and a source with a missing cell. A cancelled approval must leave downloads locked. Select an earlier edition after approval and verify that you must review again. Download an HTML file and read it offline.

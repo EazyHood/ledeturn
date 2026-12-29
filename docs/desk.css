@@ -299,7 +299,7 @@ input::file-selector-button{border:1px solid var(--ink);color:var(--paper);backg
 #feedback .kv{justify-content:space-between;gap:.8rem}
 #feedback h3{font:610 1.3rem/1.24 var(--serif);letter-spacing:-.018em}
 #feedback p{margin:.75rem 0;white-space:pre-wrap;max-width:80ch;text-wrap:pretty}
-#feedback button#dismiss{margin-right:-.7rem}
+#feedback button#dismiss{flex:none}
 #feedback .outline{display:flex;align-items:center;gap:1.25rem;flex-wrap:wrap}
 #feedback .links{display:flex;flex-wrap:wrap;gap:.28rem .75rem;margin:.9rem 0}
 #feedback .links button{border:1px solid var(--muted);font-size:.86rem;padding:.52rem .7rem;min-height:2.66rem;font-weight:560;border-radius:2px;gap:.45rem}

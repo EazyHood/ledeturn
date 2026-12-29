@@ -103,6 +103,7 @@ export function narrative(s){
         <button type="button" id="prepare" class="primary"${!c.ready?' disabled':''}>${es?'Preparar corrección':'Prepare correction'}${icon('right',22)}</button>
         ${official?`<button id="proof" type="button" class="link-button">${icon(verified?'check':'scan',19)}${verified?(es?'Filas cotejadas':'Rows checked'):(es?'Cotejar filas':'Check source rows')}</button>`:''}
       </div>
+      <button class="under check-copy" type="button" id="check-copy"${!c.ready?' disabled':''}>${icon('edit',17)}${es?'Revisar pie de gráfico y texto alternativo':'Check my caption and alt text'}</button>
       ${!c.ready?`<p role="status" class="issue">${esc(difference(c,l))}</p>`:''}
     </div>
     <section class="chart" aria-labelledby="chart-title">${side(s)}</section>

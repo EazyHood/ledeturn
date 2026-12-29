@@ -10,6 +10,8 @@ import {plain}from './agents/language.js';
 import {icon}from './press/icons.js';
 import {router,models}from './agents/config.js';
 import {explain}from './warnings.js';
+import {pastedDesk}from './paste-panel.js';
+let clipping=null;
 
 const $=id=>document.getElementById(id);
 const el=selector=>document.querySelector(selector);
@@ -32,14 +34,16 @@ function toast(message){
   clearTimeout(noticeTimer);noticeTimer=setTimeout(()=>$('toast').classList.remove('up'),3200);
 }
 function show(html,kind,focus){
-  if(!panel.open)restore=document.activeElement?.id||'';
+  if(!panel.open)restore=kind==='paste'?'check-copy':document.activeElement?.id||'';
   panel.dataset.kind=kind;panel.innerHTML=html;
   if(!panel.open)panel.showModal();
   panel.scrollTop=0;
   $(focus||'panel-title')?.focus({preventScroll:true});
 }
-function close(returnFocus=true){
+function close(returnFocus=true,discard=false){
   if(!panel.open)return;
+  if(clipping&&!discard&&returnFocus)return clipping.requestClose();
+  clipping=null;
   if(choice)answer(false);
   panel.close();panel.replaceChildren();
   if(returnFocus)$(restore)?.focus({preventScroll:true});
@@ -68,7 +72,8 @@ function flipTheme(){
 function render(focus){
   document.documentElement.lang=state.l;
   document.documentElement.dataset.theme=state.theme;
-  document.title=place(state.current.series,state.l)+' · LedeTurn';
+  document.title=(state.book.origin==='census'?place(state.current.series,state.l):
+    t('Private CSV','CSV privado'))+' · LedeTurn';
   el('.skip').textContent=t('Skip to the caption','Ir al pie del gráfico');
   $('desk').innerHTML=page(state);
   if(state.approved)markApproved();
@@ -132,7 +137,7 @@ function notice(message,action='',label=''){
   $('notice').hidden=false;speak(message);
 }
 function saveAs(content,file,type){
-  const blob=new Blob([content],{type:type+';charset=utf-8'});
+  const blob=content instanceof Blob?content:new Blob([content],{type:type+';charset=utf-8'});
   const link=document.createElement('a'),local=URL.createObjectURL(blob);
   link.href=local;link.download=file;
   panel.append(link);link.click();link.remove();
@@ -301,6 +306,7 @@ function finish(){
   $('request').removeAttribute('aria-busy');$('question').readOnly=false;
   for(const b of document.querySelectorAll('[data-ask],.submit,#proof'))b.disabled=false;
   $('prepare').disabled=!state.current.ready;
+  $('check-copy').disabled=!state.current.ready;
 }
 function failed(code){
   finish();
@@ -316,11 +322,18 @@ function arm(who,ms=31000){
   clearTimeout(who.timer);
   who.timer=setTimeout(()=>{if(who===session)failed('timeout')},ms);
 }
-function start(message,explicit=false){
+function checkCopy(example=false){
+  if(!state.current.ready||session||panel.open)return;
+  start(t('Prepare a correction','Prepara una corrección'),true,example?'example':'paste');
+}
+function start(message,explicit=false,copyMode=''){
   if(session||panel.open)return;
   const question=message.trim();
   if(!question){$('question').focus();toast(t('Enter a question first.','Escribe tu pregunta.'));return}
-  const {book,l,current:c,provider}=state;
+  const {book,l,current:c}=state;
+  // Only the public question and selected source enter the worker. The
+  // pasted-copy workflow never uses the configured third-party provider.
+  const provider=copyMode?null:state.provider;
   const job={question,language:l,book,selection:ref(c),explicit,provider:book.origin==='census'?provider:null};
   lastTrace=[];
   let worker;
@@ -332,7 +345,7 @@ function start(message,explicit=false){
   arm(turn,duration);
   $('request').setAttribute('aria-busy','true');
   $('question').readOnly=true;
-  for(const b of document.querySelectorAll('[data-ask],.submit,#proof,#prepare'))b.disabled=true;
+  for(const b of document.querySelectorAll('[data-ask],.submit,#proof,#prepare,#check-copy'))b.disabled=true;
   const pending=t('Reading the selected editions…','Leyendo las ediciones seleccionadas…');
   feedback(`<div class="pending"><span>${icon('layers',21)} ${pending}</span>${jump('cancel-turn',t('Cancel','Cancelar'))}</div>`,false);speak(pending);
   worker.onmessage=event=>{
@@ -359,7 +372,12 @@ function start(message,explicit=false){
       resultBox(a);
       if(a.topic==='prepare'&&a.evidence&&c.ready&&a.reference.key===c.series.key){
         state.reviewed=address(c)+'/'+l;
-        show(draft(state,state.approved),'draft');
+        if(copyMode){
+          if(a.reference.first!==c.first||a.reference.last!==c.last||a.language!==l||
+             !a.evidence.change||!a.evidence.description)return failed('receipt');
+          clipping=pastedDesk({c,l,example:copyMode==='example',receipts:a.evidence,
+            show,finish:()=>close(true,true),saveAs});
+        }else show(draft(state,state.approved),'draft');
       }
     }else if(x.type==='failed')failed(x.code);
   };
@@ -384,6 +402,7 @@ function onClick(event){
   const b=event.target.closest('button');
   if(!b||b.disabled)return;
   const id=b.id,{l,current:c}=state;
+  if(id.startsWith('pc-')&&clipping)return clipping.onClick(id);
   if(b.dataset.mode)return mode(b.dataset.mode);
   if(b.dataset.tab)return tab(b.dataset.tab);
   if(b.hasAttribute('data-watch'))return followCheck(b);
@@ -411,6 +430,7 @@ function onClick(event){
     case 'sample-csv':return saveAs(example,'ledeturn-piers.csv','text/csv');
     case 'reset-data':return reset(original,select(original,'15-2023'),'place');
     case 'more-recent':return selectField('last',c.series.rows.at(-1).year);
+    case 'check-copy':return checkCopy();
     case 'proof':return start(t('Check source rows','Comprueba las filas originales'),true);
     case 'cancel-turn':return stop();
     case 'once':case 'decline':answer(id==='once');return close(false);
@@ -428,7 +448,10 @@ function onClick(event){
   }
 }
 document.addEventListener('click',onClick);
-document.addEventListener('input',e=>{if(['findcase','onlyturn'].includes(e.target.id))filter()});
+document.addEventListener('input',e=>{
+  if(clipping&&panel.contains(e.target))clipping.update(e.target);
+  if(['findcase','onlyturn'].includes(e.target.id))filter();
+});
 document.addEventListener('change',event=>{
   const f=event.target;
   if(f.id==='check-files')return checkMany(f);
@@ -465,6 +488,9 @@ async function launch(){
     original=census(await data.json());
     state.book=original;state.current=select(original,'15-2023');
     render();
+    if(url.searchParams.get('check')==='copy'){
+      $('check-copy').focus({preventScroll:true});checkCopy(true);
+    }
   }catch{
     $('desk').innerHTML=`<h1 class="opening">LedeTurn</h1><p>${warn('source')}</p>`;
   }

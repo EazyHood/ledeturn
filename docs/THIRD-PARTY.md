@@ -26,4 +26,6 @@ LedeTurn uses the 50 states and the District of Columbia. It calculates the chan
 
 ## Design context
 
+The [WordPress image block reference](https://developer.wordpress.org/block-editor/reference-guides/core-blocks/core-blocks-media/core-block-image/) and [Datawrapper guidance on alternative descriptions](https://www.datawrapper.de/docs/how-to-write-good-alternative-descriptions-for-your-data-visualization) informed the exercise with two fields. Its conflicting texts are original practice copy. They do not describe an error by a publisher, WordPress or Datawrapper.
+
 The [W3C WAI tutorial on complex images](https://www.w3.org/WAI/tutorials/images/complex/) and [Rich Screen Reader Experiences for Accessible Data Visualization](https://vis.csail.mit.edu/pubs/rich-screen-reader-vis-experiences/) informed the decision to combine a short alternative, an ordered reading and a data table. Existing tools such as [Datawrapper](https://www.datawrapper.de/accessibility) and [Olli](https://vis.csail.mit.edu/pubs/olli.pdf) address chart access and exploration. This project focuses on retaining that information when a later release revises the underlying numbers. No code, figures, art or text from those tools or papers is bundled.
