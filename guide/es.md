@@ -8,7 +8,7 @@ Una edición nueva puede cambiar lo que afirma un gráfico sobre un período que
 
 [Abre el ejercicio](https://eazyhood.github.io/ledeturn/?lang=es&check=copy). El pie dice que Hawái perdió 3.311 habitantes y el otro texto dice que ganó 1.028. Los textos son de práctica. Ambas cifras aparecen en estimaciones públicas para las mismas fechas.
 
-1. Pulsa **Ver gráfico y comprobar la fuente**. Busca los 1.028 habitantes en la edición de 2024. Comprueba qué edición pide el gráfico y qué fechas cubre.
+1. Pulsa **Revisar los textos** y abre **Ver gráfico y comprobar la fuente**. Busca los 1.028 habitantes en la edición de 2024. Comprueba qué edición pide el gráfico y qué fechas cubre.
 2. Puedes conservar el pie o aceptar la propuesta. Confirma la revisión del contexto y pulsa **Aprobar ambos textos**.
 3. Lleva los dos textos a tu editor. Pega aquí lo que quedó en cada campo y pulsa **Cotejar lo pegado**. Prueba a dejar el 1.028 anterior en el segundo campo. El cotejo selecciona la diferencia.
 4. Cuando ambos coincidan, guarda el gráfico PNG y el informe HTML. Añade el texto alternativo por separado en el editor donde uses el PNG. Revisa el resultado con el resto del artículo.

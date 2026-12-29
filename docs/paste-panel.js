@@ -27,6 +27,25 @@ function sample(c,l){
   const old=c.rows.find(r=>r.delta!==null&&r.delta!==c.now.delta)||c.old;
   return {caption:readyText(c,c.now,l).caption,alt:readyText(c,old,l).alt};
 }
+// The link opens a reading exercise, leaving the rest of the desk usable.
+// Only an explicit review starts the local agents and opens a dialog.
+export function practiceLead(c,l){
+  if(!c.ready||c.origin!=='census'||c.series.key!=='15-2023'||c.first!==2023||c.last!==2026)return '';
+  const t=(en,es)=>pick(l,en,es);
+  const {parts}=comparePair(c,sample(c,l),l);
+  return `<section id="practice" aria-label="${t('Practice copy','Textos de práctica')}">
+    <div class="pc-lead-title">
+      <strong>${t('Practice copy','Textos de práctica')}</strong>
+      <p>${t('Which claim fits the 2026 release?','¿Qué frase corresponde a la edición de 2026?')}</p>
+    </div>
+    <div class="pc-lead-grid">${join(k=>`<div class="pc-quote ${parts[k].kind==='match'?'pc-same':'pc-change'}">
+      <strong>${label(k,l)}</strong><p>${highlight(parts[k])}</p></div>`)}</div>
+    <div class="pc-lead-actions">
+      <button type="button" class="primary" id="review-pair" aria-haspopup="dialog">${t('Review both texts','Revisar los textos')}${icon('right',20)}</button>
+      <button type="button" class="under" id="hide-pair">${t('Hide exercise','Ocultar ejercicio')}</button>
+    </div>
+  </section>`;
+}
 function clipping(c,l){
   const t=(en,es)=>pick(l,en,es);
   return `<figure class="pc-plate">

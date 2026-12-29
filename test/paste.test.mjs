@@ -8,6 +8,22 @@ import {readField,comparePair,compareText,readyText,invalidCopy} from '../docs/p
 
 const db=census(JSON.parse(readFileSync(new URL('../docs/records/index.json',import.meta.url))));
 const c=select(db,'15-2023'),read=(text,l='en')=>readField(c,'caption',text,l);
+test('practice links expose the same two claims without opening a dialog or changing other series',async()=>{
+  const {practiceLead}=await import('../docs/paste-panel.js');
+  for(const [l,match,older] of [['en','lost 3,311','gained 1,028'],['es','perdió 3.311','ganó 1.028']]){
+    const html=practiceLead(c,l);
+    assert.equal((html.match(/<mark>/g)||[]).length,2);
+    for(const phrase of [match,older])assert.ok(html.includes(phrase));
+    assert.match(html,/id="review-pair"/);
+    assert.match(html,/id="hide-pair"/);
+    assert.doesNotMatch(html,/<dialog|autofocus|<textarea/);
+    assert.equal(practiceLead(select(db,'15-2023',2024,2026),l),'');
+    assert.equal(practiceLead(select(db,'02-2023'),l),'');
+    assert.equal(practiceLead({...c,origin:'desk'},l),'');
+    assert.equal(practiceLead({...c,ready:false},l),'');
+  }
+});
+
 const bilingual=[
   ['en','Hawaii lost 3,311 residents.','The state gained 1,028 residents.','gained 1,028 residents'],
   ['es','Hawái perdió 3.311 habitantes.','La población aumentó en 1.028 habitantes.','aumentó en 1.028 habitantes']

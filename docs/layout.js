@@ -129,7 +129,7 @@ export function askLine(s){
     <div id="feedback" hidden tabindex="-1"></div>
   </section>`;
 }
-export function page(s){
+export function page(s,exercise=''){
   const {current:c,l,theme}=s,es=l==='es',light=theme==='light';
   return `<header class="mast">
     <div class="nameplate">${mark}<span>Lede<i>Turn</i></span></div>
@@ -144,6 +144,7 @@ export function page(s){
     </nav>
   </header>
   <main>
+    ${exercise}
     ${placeControls(s)}
     <div id="notice" hidden></div>
     ${narrative(s)}

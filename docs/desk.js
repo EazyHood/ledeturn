@@ -10,7 +10,7 @@ import {plain}from './agents/language.js';
 import {icon}from './press/icons.js';
 import {router,models}from './agents/config.js';
 import {explain}from './warnings.js';
-import {pastedDesk}from './paste-panel.js';
+import {pastedDesk,practiceLead}from './paste-panel.js';
 let clipping=null;
 
 const $=id=>document.getElementById(id);
@@ -75,7 +75,8 @@ function render(focus){
   document.title=(state.book.origin==='census'?place(state.current.series,state.l):
     t('Private CSV','CSV privado'))+' · LedeTurn';
   el('.skip').textContent=t('Skip to the caption','Ir al pie del gráfico');
-  $('desk').innerHTML=page(state);
+  const exercise=url.searchParams.get('check')==='copy'?practiceLead(state.current,state.l):'';
+  $('desk').innerHTML=page(state,exercise);
   if(state.approved)markApproved();
   if(focus)$(focus)?.focus({preventScroll:true});
 }
@@ -122,6 +123,15 @@ function selectField(id,value){
 function setLanguage(next){
   if(next===state.l)return;
   state.l=next;url.searchParams.set('lang',next);
+  replaceURL();
+}
+function hidePair(){
+  url.searchParams.delete('check');
+  replaceURL();
+  $('practice')?.remove();
+  reveal('place');
+}
+function replaceURL(){
   try{history.replaceState(null,'',url)}catch{}
 }
 function currentLanguage(){
@@ -304,7 +314,7 @@ function finish(){
   choice=null;
   if(panel.open&&panel.dataset.kind==='permission')close(false);
   $('request').removeAttribute('aria-busy');$('question').readOnly=false;
-  for(const b of document.querySelectorAll('[data-ask],.submit,#proof'))b.disabled=false;
+  for(const b of document.querySelectorAll('[data-ask],.submit,#proof,#review-pair,#hide-pair'))b.disabled=false;
   $('prepare').disabled=!state.current.ready;
   $('check-copy').disabled=!state.current.ready;
 }
@@ -345,7 +355,7 @@ function start(message,explicit=false,copyMode=''){
   arm(turn,duration);
   $('request').setAttribute('aria-busy','true');
   $('question').readOnly=true;
-  for(const b of document.querySelectorAll('[data-ask],.submit,#proof,#prepare,#check-copy'))b.disabled=true;
+  for(const b of document.querySelectorAll('[data-ask],.submit,#proof,#prepare,#check-copy,#review-pair,#hide-pair'))b.disabled=true;
   const pending=t('Reading the selected editions…','Leyendo las ediciones seleccionadas…');
   feedback(`<div class="pending"><span>${icon('layers',21)} ${pending}</span>${jump('cancel-turn',t('Cancel','Cancelar'))}</div>`,false);speak(pending);
   worker.onmessage=event=>{
@@ -377,6 +387,7 @@ function start(message,explicit=false,copyMode=''){
              !a.evidence.change||!a.evidence.description)return failed('receipt');
           clipping=pastedDesk({c,l,example:copyMode==='example',receipts:a.evidence,
             show,finish:()=>close(true,true),saveAs});
+          if(copyMode==='example'&&$('review-pair'))restore='review-pair';
         }else show(draft(state,state.approved),'draft');
       }
     }else if(x.type==='failed')failed(x.code);
@@ -430,6 +441,8 @@ function onClick(event){
     case 'sample-csv':return saveAs(example,'ledeturn-piers.csv','text/csv');
     case 'reset-data':return reset(original,select(original,'15-2023'),'place');
     case 'more-recent':return selectField('last',c.series.rows.at(-1).year);
+    case 'review-pair':return checkCopy(true);
+    case 'hide-pair':return hidePair();
     case 'check-copy':return checkCopy();
     case 'proof':return start(t('Check source rows','Comprueba las filas originales'),true);
     case 'cancel-turn':return stop();
@@ -488,9 +501,6 @@ async function launch(){
     original=census(await data.json());
     state.book=original;state.current=select(original,'15-2023');
     render();
-    if(url.searchParams.get('check')==='copy'){
-      $('check-copy').focus({preventScroll:true});checkCopy(true);
-    }
   }catch{
     $('desk').innerHTML=`<h1 class="opening">LedeTurn</h1><p>${warn('source')}</p>`;
   }
